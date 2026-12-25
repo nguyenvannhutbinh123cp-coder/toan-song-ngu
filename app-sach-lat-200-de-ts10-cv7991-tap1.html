@@ -189,7 +189,7 @@ function pageEl(i,side){
   else if(p.k==='ml') d.innerHTML=mucLuc('MỤC LỤC',p.tu,dau,'Đề số ')+`<div class="them"><button data-toi="${MTDAU}">📊 Ma trận đề – tr. ${MTDAU}</button><button data-toi="${mdA}">✅ Đáp án – tr. ${mdA}</button></div></div><span class="so">${i}</span>`;
   else if(p.k==='mlda') d.innerHTML=mucLuc('ĐÁP ÁN – HƯỚNG DẪN CHẤM',p.tu,dauDA,'Đáp án đề ')+`</div><span class="so">${i}</span>`;
   else if(p.k==='da') d.innerHTML=`<img class="scan" src="${p.src}" data-to="${i}" alt="Đáp án đề số ${p.de+1}, trang ${p.j+1}">`+noi(p);
-  else if(p.k==='mt') d.innerHTML=`<div class="pad mt" style="padding:30px 18px"><h2 style="font-size:18px">${p.j?'BẢN ĐẶC TẢ':'MA TRẬN'} ĐỀ KIỂM TRA CUỐI HỌC KÌ I</h2><div class="gach" style="margin-bottom:14px"></div><img src="${p.src}" data-to alt="${p.j?'Bản đặc tả':'Ma trận đề'}"><p style="text-align:center;font-size:12px;color:#777">Chạm vào bảng để phóng to</p></div><span class="so">${i}</span>`;
+  else if(p.k==='mt') d.innerHTML=`<div class="pad mt" style="padding:30px 18px"><h2 style="font-size:18px">${p.j?'BẢN ĐẶC TẢ':'MA TRẬN'} ĐỀ THI TUYỂN SINH LỚP 10</h2><div class="gach" style="margin-bottom:14px"></div><img src="${p.src}" data-to alt="${p.j?'Bản đặc tả':'Ma trận đề'}"><p style="text-align:center;font-size:12px;color:#777">Chạm vào bảng để phóng to</p></div><span class="so">${i}</span>`;
   else d.innerHTML=`<img class="scan" src="${p.src}" data-to="${i}" alt="Đề số ${p.de+1}, trang ${p.j+1}">`+noi(p);
   if(i>0&&i<cuoi){const s=d.querySelector('.so'); if(s) s.remove(); d.insertAdjacentHTML('beforeend',`<span class="st ${i%2?'t':'p'}">${i}</span>`);}
   return d;
@@ -265,7 +265,7 @@ function fit(){
   w.style.margin=`${-(877*(1-s))/2}px ${-(bw*(1-s))/2}px`;
 }
 const muc=(t,c,n)=>`<optgroup label="${t}">`+DE.map((_,i)=>`<option value="${c}${i}">${n} ${i+1}</option>`).join('')+'</optgroup>';
-$('#chon').innerHTML='<option value="">Chọn đề, đáp án…</option>'+muc('Đề kiểm tra','d','Đề số')+muc('Đáp án','a','Đáp án đề');
+$('#chon').innerHTML='<option value="">Chọn đề, đáp án…</option>'+muc('Đề luyện thi','d','Đề số')+muc('Đáp án','a','Đáp án đề');
 $('#chon').onchange=e=>{const v=e.target.value; e.target.blur(); if(v!=='') jump((v[0]==='d'?dau:dauDA)[+v.slice(1)],v);};
 function napIn(){
   const d=deDangXem(), o=$('#in');
