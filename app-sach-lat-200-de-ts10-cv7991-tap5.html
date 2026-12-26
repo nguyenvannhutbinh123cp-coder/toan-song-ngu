@@ -87,7 +87,7 @@ document.addEventListener('click',async e=>{
 function napAnh(img){
   const m=(img.getAttribute('src')||'').match(/^tai:([da])(\d\d):(\d)$/); if(!m) return;
   img.removeAttribute('src');
-  const so=+m[2]-81;
+  const so=+m[2]-1;
   lay(m[1]+Math.floor(so/10)).then(ds=>{img.src=ds[so%10][+m[3]];},()=>{img.alt='Chưa tải được trang này. Em kiểm tra mạng rồi lật lại.';});
 }
 new MutationObserver(ms=>ms.forEach(m=>m.addedNodes.forEach(n=>{if(n.nodeType!==1)return; if(n.tagName==='IMG')napAnh(n); n.querySelectorAll('img').forEach(napAnh);}))).observe(document.documentElement,{childList:true,subtree:true});
