@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sách chuyên đề bồi dưỡng HSG Toán 9 (580 bài) – Nguyễn Văn Nhựt Bình</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;overflow:hidden;background:radial-gradient(circle at 50% 30%,#8e0f52,#3d0424);font-family:"Segoe UI",Roboto,Arial,sans-serif}
+#bar{height:54px;display:flex;gap:6px;align-items:center;justify-content:safe center;background:#10141f;color:#fff;padding:0 8px;overflow-x:auto}
+#bar button,#bar select,#bar a{border:0;border-radius:8px;background:#2c3447;color:#fff;font:14px "Segoe UI",Arial;padding:8px 11px;cursor:pointer;white-space:nowrap;text-decoration:none}
+#bar select{max-width:190px}
+#so{font-size:13px;min-width:80px;text-align:center;white-space:nowrap}
+#san{height:calc(100% - 54px);display:flex;align-items:center;justify-content:center;gap:0;padding:10px;overflow:auto}
+#san img{max-height:100%;max-width:100%;background:#fff;box-shadow:0 10px 34px rgba(0,0,0,.45);cursor:zoom-in;aspect-ratio:210/297;min-width:0}
+#san.doi img{max-width:50%}
+#san.to{display:block;text-align:center}
+#san.to img{max-height:none;max-width:none;width:min(1100px,190vw);cursor:zoom-out}
+@media print{#bar{display:none}}
+</style></head><body>
+<div id="bar">
+<button id="bBia">📕 Bìa</button><button id="bTr">◀</button><span id="so"></span><button id="bSau">▶</button>
+<select id="muc" aria-label="Mục lục"><option value="">Mục lục…</option></select>
+<input id="nhay" type="number" min="1" placeholder="Trang" style="width:70px;border-radius:8px;border:0;padding:8px">
+<button id="bFull">⛶ Toàn màn hình</button>
+<a href="hsg-toan-9.pdf" download>⬇ Tải cả sách (PDF)</a><a href="bia-hsg-toan-9.pdf" download>⬇ Tải bìa</a>
+</div>
+<div id="san"></div>
+<script>
+const MA='hsg-toan-9', N=226, GOI=[0, 25, 56, 89, 120, 146, 174, 206], ML=[["PHẦN I ĐẠI SỐ", 4], ["CHUYÊN ĐỀ 1 Biểu thức chứa căn", 5], ["CHUYÊN ĐỀ 2 Phương trình vô tỉ và phương trình bậc cao", 9], ["CHUYÊN ĐỀ 3 Hệ phương trình", 12], ["CHUYÊN ĐỀ 4 Phương trình bậc hai và định lí Viète", 16], ["CHUYÊN ĐỀ 5 Hàm số y = ax² và đường thẳng", 19], ["CHUYÊN ĐỀ 6 Đa thức", 22], ["CHUYÊN ĐỀ 7 Bất đẳng thức và cực trị đại số", 25], ["CHUYÊN ĐỀ 8 Toán thực tế: lập phương trình, hệ phương trình, tối ưu", 29], ["PHẦN II SỐ HỌC", 39], ["CHUYÊN ĐỀ 9 Chia hết và đồng dư", 40], ["CHUYÊN ĐỀ 10 Số nguyên tố và số chính phương", 43], ["CHUYÊN ĐỀ 11 Phương trình nghiệm nguyên", 46], ["PHẦN III HÌNH HỌC", 49], ["CHUYÊN ĐỀ 12 Hệ thức lượng và ứng dụng", 50], ["CHUYÊN ĐỀ 13 Đường tròn, tiếp tuyến, tứ giác nội tiếp", 56], ["CHUYÊN ĐỀ 14 Đồng dạng, tỉ số, thẳng hàng và đồng quy", 60], ["CHUYÊN ĐỀ 15 Cực trị và điểm cố định trong hình học", 63], ["CHUYÊN ĐỀ 16 Hình khối trong thực tế", 68], ["PHẦN IV TỔ HỢP   XÁC SUẤT   THỐNG KÊ", 78], ["CHUYÊN ĐỀ 17 Tổ hợp: đếm, Dirichlet, bất biến", 79], ["CHUYÊN ĐỀ 18 Xác suất", 85], ["CHUYÊN ĐỀ 19 Thống kê", 92], ["LỜI GIẢI CHI TIẾT", 98], ["CHUYÊN ĐỀ 1 – Biểu thức chứa căn", 99], ["CHUYÊN ĐỀ 2 – Phương trình vô tỉ và phương trình bậc cao", 108], ["CHUYÊN ĐỀ 3 – Hệ phương trình", 114], ["CHUYÊN ĐỀ 4 – Phương trình bậc hai và định lí Viète", 121], ["CHUYÊN ĐỀ 5 – Hàm số y = ax² và đường thẳng", 126], ["CHUYÊN ĐỀ 6 – Đa thức", 130], ["CHUYÊN ĐỀ 7 – Bất đẳng thức và cực trị đại số", 134], ["CHUYÊN ĐỀ 8 – Toán thực tế: lập phương trình, hệ phương trình, tối ưu", 139], ["CHUYÊN ĐỀ 9 – Chia hết và đồng dư", 149], ["CHUYÊN ĐỀ 10 – Số nguyên tố và số chính phương", 153], ["CHUYÊN ĐỀ 11 – Phương trình nghiệm nguyên", 158], ["CHUYÊN ĐỀ 12 – Hệ thức lượng và ứng dụng", 163], ["CHUYÊN ĐỀ 13 – Đường tròn, tiếp tuyến, tứ giác nội tiếp", 171], ["CHUYÊN ĐỀ 14 – Đồng dạng, tỉ số, thẳng hàng và đồng quy", 179], ["CHUYÊN ĐỀ 15 – Cực trị và điểm cố định trong hình học", 187], ["CHUYÊN ĐỀ 16 – Hình khối trong thực tế", 194], ["CHUYÊN ĐỀ 17 – Tổ hợp: đếm, Dirichlet, bất biến", 204], ["CHUYÊN ĐỀ 18 – Xác suất", 211], ["CHUYÊN ĐỀ 19 – Thống kê", 219]], $=s=>document.querySelector(s), san=$('#san');
+const kho={}, tai=k=>kho[k]||(kho[k]=fetch(`${MA}-p${k}.json?v=1`).then(r=>{if(!r.ok)throw 0;return r.json()}).catch(e=>{delete kho[k];throw e}));
+const goi=i=>GOI.findIndex((d,k)=>i>=d&&(k+1===GOI.length||i<GOI[k+1]));
+let at=0, doi=false, lan=0;
+function nap(img,i){const k=goi(i); tai(k).then(a=>img.src=a[i-GOI[k]]).catch(()=>img.alt='Mạng chậm, bấm ▶ rồi ◀ để tải lại');}
+const trai=i=>!doi||i===0?i:(i%2?i:i-1);
+function ve(){
+  const l=trai(at), ds=doi&&l>0&&l+1<N?[l,l+1]:[l];
+  san.classList.remove('to'); san.classList.toggle('doi',ds.length===2); san.textContent='';
+  for(const i of ds){const m=new Image(); m.alt='Đang tải trang '+(i+1)+'…'; m.style.height='100%'; nap(m,i); m.onclick=()=>{san.classList.toggle('to'); m.style.height=san.classList.contains('to')?'auto':'100%';}; san.appendChild(m);}
+  $('#so').textContent=ds.map(i=>i+1).join('–')+' / '+N;
+  const sau=goi(Math.min(N-1,l+4)); tai(sau).catch(()=>{});
+}
+function toi(i){at=Math.max(0,Math.min(N-1,i)); ve();}
+function lat(d){const l=trai(at); toi(!doi?at+d:l===0?(d>0?1:0):l+2*d<1?0:l+2*d>=N?l:l+2*d);}
+ML.forEach(([ten,tr])=>$('#muc').add(new Option(ten,tr)));
+$('#muc').onchange=e=>{if(e.target.value!=='')toi(+e.target.value); e.target.value=''; e.target.blur();};
+$('#nhay').onchange=e=>{if(e.target.value)toi(e.target.value-1); e.target.blur();};
+$('#bBia').onclick=()=>toi(0); $('#bTr').onclick=()=>lat(-1); $('#bSau').onclick=()=>lat(1);
+$('#bFull').onclick=()=>document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen();
+addEventListener('keydown',e=>{if(e.target.tagName==='INPUT'||e.target.tagName==='SELECT')return; if(e.key==='ArrowRight'||e.key==='PageDown')lat(1); if(e.key==='ArrowLeft'||e.key==='PageUp')lat(-1);});
+let sx=null; addEventListener('touchstart',e=>sx=e.touches.length===1?e.touches[0].clientX:null,{passive:true});
+addEventListener('touchend',e=>{if(sx===null||san.classList.contains('to')||e.target.closest('#bar'))return; const d=e.changedTouches[0].clientX-sx; sx=null; if(Math.abs(d)>60)lat(d<0?1:-1);},{passive:true});
+function vua(){const m=san.clientWidth/san.clientHeight>1.3; if(m!==doi){doi=m;} ve();}
+addEventListener('resize',vua); doi=san.clientWidth/san.clientHeight>1.3; ve();
+</script></body></html>
